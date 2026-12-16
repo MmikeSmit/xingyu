@@ -1,0 +1,58 @@
+(xingyu_public) {
+  encode zstd gzip
+  reverse_proxy 127.0.0.1:14188 {
+    header_up Host 127.0.0.1:14188
+    header_up X-Store-Host {host}
+    header_up X-Store-Client {remote_host}
+    header_up X-CF-Connecting-IP {header.CF-Connecting-IP}
+    header_up -Authorization
+  }
+}
+http://xxx.example.com, http://www.xxx.example.com {
+  redir https://xxx.example.com{uri} permanent
+}
+https://www.xxx.example.com {
+  tls {
+    issuer acme {
+      dir https://acme-v02.api.letsencrypt.org/directory
+      disable_tlsalpn_challenge
+    }
+  }
+  redir https://xxx.example.com{uri} permanent
+}
+https://xxx.example.com {
+  tls {
+    issuer acme {
+      dir https://acme-v02.api.letsencrypt.org/directory
+      disable_tlsalpn_challenge
+    }
+  }
+  import xingyu_public
+}
+# The app remains loopback-only. These fixed destinations are not public routes.
+http://127.0.0.1:14189 {
+  bind 127.0.0.1
+  @mail {
+    path /mail
+    method POST
+  }
+  handle @mail {
+    rewrite * /
+    reverse_proxy https://api.xxx-ses.example {
+      header_up Host ses.tencentcloudapi.com
+    }
+  }
+  @human {
+    path /human
+    method POST
+  }
+  handle @human {
+    rewrite * /turnstile/v0/siteverify
+    reverse_proxy https://challenges.cloudflare.com {
+      header_up Host challenges.cloudflare.com
+    }
+  }
+  handle {
+    respond 404
+  }
+}

@@ -1,0 +1,29 @@
+# Local databases, credentials and runtime state
+/data/
+/backend/data/
+/backend/host=*/
+.keystore.json
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*credentials.json
+*.sqlite*
+*.db
+*.db-*
+*.log
+
+# Dependencies and generated builds
+node_modules/
+/frontend/dist/
+/storefront/public-dist/
+/build_linux/*
+!/build_linux/configure_aws_prod.sh
+*.exe
+__pycache__/
+
+# Temporary build output
+/output/

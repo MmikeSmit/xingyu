@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XXX AI · 商家后台</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/admin.css">
+<script type="module" src="/admin.js"></script>
+</head>
+<body>
+<div class="shell">
+ <aside>
+  <a class="brand" href="/admin"><img width="40" height="40" alt="" src="/logo.svg">XXX<span>AI</span></a>
+  <div class="nav-title">店铺管理</div>
+  <div id="sections" aria-label="管理菜单"></div>
+  <div class="source">
+   <b>XXX自营直发</b>
+   <span id="connection">等待同步</span>
+   <p>支付宝 · 仅模拟支付</p>
+  </div>
+ </aside>
+ <div class="content">
+  <header>
+   <strong>商家后台</strong><span class="pilot">本地预览</span>
+   <a href="/" target="_blank" rel="noopener">访问商城 <span data-icon="external"></span></a>
+   <button id="gatewayBtn" class="link" hidden>收款与核销对接</button>
+   <button id="verification" class="link">注册验证</button>
+   <button id="logout"><span data-icon="exit"></span>退出</button>
+  </header>
+  <main>
+   <div class="heading">
+    <div><h1 id="title">商品管理</h1><p id="subtitle"></p></div>
+    <button id="syncBtn" class="primary"><span data-icon="refresh"></span>刷新数据</button>
+   </div>
+   <section id="metrics" aria-label="经营概览"></section>
+   <section class="board">
+    <div class="barline">
+     <div id="switches" role="group" aria-label="筛选"></div>
+     <label class="search"><span data-icon="search"></span><input type="search" aria-label="搜索" maxlength="60"></label>
+    </div>
+    <div id="list"></div>
+   </section>
+   <p id="footnote"></p>
+  </main>
+ </div>
+</div>
+<section class="gate">
+ <div class="sign">
+  <div class="portrait"><div class="brand"><img alt="" width="38" height="38" src="/logo.svg">XXX<span>AI</span></div></div>
+  <div class="entry"><h1 id="entry-title">商家后台</h1><p id="entry-hint">正在读取本机状态…</p>
+   <form class="auth" id="signin" hidden>
+    <input hidden autocomplete="username" name="username" value="owner">
+    <label>店主密码<input name="password" autocomplete="current-password" required type="password" minlength="12" maxlength="128" placeholder="请输入店主密码"></label>
+    <label id="repeat">确认密码<input name="repeat" autocomplete="new-password" type="password" placeholder="再次输入店主密码"></label>
+    <div role="alert"></div>
+    <button class="primary wide">登录后台</button>
+   </form>
+   <a class="link" href="/">返回商城</a>
+  </div>
+ </div>
+</section>
+<dialog aria-labelledby="modal-title"><div id="modal"></div></dialog>
+<div id="message" class="toast" role="status" hidden></div>
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f9ff">
+<title>XXX AI · AI 订阅补给站</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/sky.png" as="image">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header>
+ <div class="distro-bar" aria-label="官方分销对接码与平台店铺">
+  <div class="wrap distro-inner">
+   <span class="distro-title">官方分销对接码</span>
+   <span class="distro-group">
+    <button type="button" class="distro-chip" data-do="copy-text" data-val="XXX" data-tip="分销码 XXX 已复制" title="点击复制分销对接码 XXX">
+     <span>云猫寄售：</span><code>XXX</code><em>复制</em>
+    </button>
+    <a class="distro-jump" href="https://xxx-shop-a.example/shop/XXX" target="_blank" rel="noopener noreferrer">进入云猫店铺 ↗</a>
+   </span>
+   <span class="distro-group">
+    <button type="button" class="distro-chip" data-do="copy-text" data-val="XXX" data-tip="分销码 XXX 已复制" title="点击复制分销对接码 XXX">
+     <span>16688 平台：</span><code>XXX</code><em>复制</em>
+    </button>
+    <a class="distro-jump" href="https://xxx-shop-b.example/shop/XXX" target="_blank" rel="noopener noreferrer">进入16688店铺 ↗</a>
+   </span>
+  </div>
+ </div>
+ <div class="wrap bar">
+  <a class="brand" href="/" aria-label="XXX AI 首页"><img width="40" height="40" alt="" src="/logo.svg">XXX<span>AI</span></a>
+  <nav aria-label="主导航">
+   <a href="#top" class="active">首页</a><a href="#shop">商品中心</a>
+   <button data-do="guide">购买指南</button><button data-do="redeem">卡密兑换<i data-icon="external"></i></button>
+  </nav>
+  <div class="tools">
+   <button data-do="theme" aria-label="切换深浅色" class="round"><i data-icon="moon"></i></button>
+   <span class="split"></span>
+   <a class="primary qq-contact" data-do="qq" data-qq="XXXXXXXXX" aria-label="添加 QQ 好友" aria-haspopup="dialog">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path fill-rule="evenodd" d="M12 1.5c-4.1 0-6.4 3.2-6.7 8.1l-.7 1.2.2 1.1C3 14.4 1.9 18.1 2.9 18.6c.5.3 1.5-.5 2.6-1.9.4 1.1 1.2 2.1 2.2 2.9-1.8.3-2.6 1-2.6 1.7 0 1 3.6 1.6 6.9.2 3.3 1.4 6.9.8 6.9-.2 0-.7-.8-1.4-2.6-1.7 1-.8 1.8-1.8 2.2-2.9 1.1 1.4 2.1 2.2 2.6 1.9 1-.5-.1-4.2-1.9-6.7l.2-1.1-.7-1.2C18.4 4.7 16.1 1.5 12 1.5Zm-2.1 4c1.1 0 1.1 3 0 3s-1.1-3 0-3Zm4.2 0c1.1 0 1.1 3 0 3s-1.1-3 0-3ZM6 11q6 2 12 0v1.1q-6 2.2-12 0Z"/></svg>
+    加我 QQ
+   </a>
+   <button class="round menu" data-do="menu" aria-label="导航菜单"><i data-icon="menu"></i></button>
+  </div>
+ </div>
+</header>
+<main class="wrap">
+ <section class="hero" id="top">
+  <div class="sky"></div>
+  <div class="hero-text">
+   <h1><em>AI</em> 订阅补给站</h1>
+   <p>精选 AI 会员套餐，<span>自动发码，随时查单。</span></p>
+   <div class="hero-buttons">
+    <button class="primary" data-do="guide"><i data-icon="book"></i>新手购买指南<i data-icon="right"></i></button>
+    <button class="secondary" data-do="redeem"><i data-icon="gift"></i>卡密兑换</button>
+   </div>
+  </div>
+ </section>
+ <section id="shop" aria-label="商品中心">
+  <div class="shelf">
+   <h2>商品中心</h2>
+   <div class="filters" role="group" aria-label="商品分类">
+    <button data-filter="全部" aria-pressed="true"><i data-icon="grid"></i>全部商品</button>
+    <button data-filter="ChatGPT" aria-pressed="false"><span class="knot"></span>ChatGPT</button>
+    <button data-filter="Grok" aria-pressed="false"><span class="grok"></span>Grok</button>
+   </div>
+   <div class="options">
+    <label class="search"><i data-icon="search"></i><input type="search" placeholder="搜索商品或地区" aria-label="搜索商品或地区" maxlength="60"></label>
+    <label class="sort"><i data-icon="sort"></i><select aria-label="商品排序"><option value="default">默认排序</option><option value="low">价格升序</option><option value="high">价格降序</option><option value="available">只看有货</option></select><i data-icon="down"></i></label>
+   </div>
+  </div>
+  <div id="grid" aria-live="polite"></div>
+  <div id="sync" role="status"></div>
+ </section>
+ <section class="faq">
+  <h2>常见问题</h2>
+  <details><summary>怎么购买卡密？支持哪些付款方式？</summary><p>登录XXX AI 会员账号后选择对应套餐即可下单，支持链上自动确认与支付宝收银台自动发码。</p></details>
+  <details><summary>换了设备怎么查询已购订单？</summary><p>登录同一会员邮箱点击右上角「订单查询」，即可跨设备随时查看订单与提取兑换码。</p></details>
+  <details><summary>开通后会自动续费吗？</summary><p>开通成功时自动关闭下期续费，完整保留 30 天会员权益，无次月自动扣款风险。</p></details>
+ </section>
+</main>
+<footer><div class="wrap"><span>© 2026 XXX AI · 自营自动发码商城</span><span>第三方订阅服务，与所示品牌无隶属关系</span></div></footer>
+<dialog aria-labelledby="dialog-title"><div id="panel"></div></dialog>
+<div class="toast" role="status" hidden></div>
+</body></html>
